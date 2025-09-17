@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordem de Serviço</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Cabeçalho fixo */
+        .header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            width: 120px;
+            margin-right: 20px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script>
+        function gerarPDF() {
+            const element = document.getElementById('ordemDeServicoContainer');
+            const opt = {
+                margin: 10,
+                filename: 'ordem_de_servico.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 p-6">
+    <div id="ordemDeServicoContainer" class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8">
+
+        <!-- CABEÇALHO COM LOGO -->
+        <div class="header">
+            <img src="png.png" alt="Logo Kelvyn Menezes">
+            <div class="header-text">
+                <h1 class="text-2xl font-bold text-blue-700">Ordem de Serviço</h1>
+                <p class="text-gray-600">Detalhes do Serviço Solicitado</p>
+            </div>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="ordemDeServicoForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="dr" class="block text-gray-700 text-sm font-semibold mb-2">Profissional
+                        Solicitante (Dr./Dra.):</label>
+                    <input type="text" id="dr" name="dr" placeholder="Nome do Doutor(a)"
+                        class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+
+                <div>
+                    <label for="paciente" class="block text-gray-700 text-sm font-semibold mb-2">Paciente:</label>
+                    <input type="text" id="paciente" name="paciente" placeholder="Nome do Paciente"
+                        class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="trabalho" class="block text-gray-700 text-sm font-semibold mb-2">Trabalho a ser
+                        realizado:</label>
+                    <select id="trabalho" name="trabalho"
+                        class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Selecione o tipo de trabalho</option>
+                        <option value="placa_bruxismo">Placa de Bruxismo</option>
+                        <option value="faceta_ceramica">Faceta Cerâmica</option>
+                        <option value="coroa_total">Coroa Total</option>
+                        <option value="protese_dentogengival">Prótese Dentogengival</option>
+                        <option value="enceramento_diagnostico">Enceramento Diagnóstico</option>
+                        <option value="clareamento_dental">Clareamento Dental</option>
+                        <option value="outro">Outro (especificar)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="data" class="block text-gray-700 text-sm font-semibold mb-2">Data de
+                        Solicitação:</label>
+                    <input type="date" id="data" name="data"
+                        class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+            </div>
+
+            <div>
+                <label for="arcada" class="block text-gray-700 text-sm font-semibold mb-2">Arcada Dentária:</label>
+                <select id="arcada" name="arcada"
+                    class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="">Selecione a arcada</option>
+                    <option value="superior">Superior</option>
+                    <option value="inferior">Inferior</option>
+                    <option value="ambas">Ambas</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="observacoes" class="block text-gray-700 text-sm font-semibold mb-2">Observações
+                    Adicionais:</label>
+                <textarea id="observacoes" name="observacoes" rows="4"
+                    placeholder="Inclua detalhes importantes, especificações de cor, material, etc."
+                    class="shadow appearance-none border rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-gray-300">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Assinaturas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="text-center">
+                        <div class="w-full h-12 border-b-2 border-gray-400 mb-2"></div>
+                        <p class="text-sm text-gray-600">Assinatura do Solicitante</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-full h-12 border-b-2 border-gray-400 mb-2"></div>
+                        <p class="text-sm text-gray-600">Assinatura do Responsável Técnico (Laboratório)</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- BOTÃO -->
+        <div class="mt-8 text-center">
+            <button onclick="gerarPDF()"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                Gerar PDF da Ordem de Serviço
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>
